@@ -961,6 +961,10 @@ function Footer() {
             onMouseEnter={e => e.target.style.color=C.gold} onMouseLeave={e => e.target.style.color=C.textSoft}>
             Privacy Policy
           </a>
+          <a href="https://nl.aim-vns.com" style={{ fontSize: "0.72rem", color: C.textSoft, fontFamily: "'DM Sans',sans-serif", textDecoration: "none", transition: "color 0.2s" }}
+            onMouseEnter={e => e.target.style.color=C.gold} onMouseLeave={e => e.target.style.color=C.textSoft}>
+            AI-zichtbaarheid door AI'm by VNS
+          </a>
           <div style={{ fontSize: "0.72rem", color: C.textSoft, fontFamily: "'DM Sans',sans-serif", letterSpacing: "0.1em" }}>MET ♥ IN ROMAGNA</div>
         </div>
       </div>
