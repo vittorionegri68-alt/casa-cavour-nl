@@ -1,14 +1,14 @@
 // ─────────────────────────────────────────────────────────────────────────────
-// posts.js — Blogartikelens voor Casa Cavour (Nederlandse versie)
+// posts.js: Blogartikelens voor Casa Cavour (Nederlandse versie)
 //
 // Een nieuw artikel toevoegen:
 // 1. Kopieer een van de blokken hieronder
 // 2. Verander id, titel, datum, categorie, samenvatting en inhoud
-// 3. Sla op — het artikel verschijnt automatisch in de Blog sectie
+// 3. Sla op, het artikel verschijnt automatisch in de Blog sectie
 // ─────────────────────────────────────────────────────────────────────────────
  
 export const posts = [
- // ── NIEUW POST — Giro d'Italia Cervia 2026 ───────────────────────────────
+ // ── NIEUW POST: Giro d'Italia Cervia 2026 ───────────────────────────────
   // Voeg dit blok toe aan de posts[] array in src/posts.js
   // Upload ook src/assets/Cervia_1.png en src/assets/Cervia_2.png naar GitHub
   {

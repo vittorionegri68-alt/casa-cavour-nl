@@ -1,10 +1,10 @@
 // ─────────────────────────────────────────────────────────────────────────────
-// qanda.jsx — Vragen & Antwoorden voor Casa Cavour (Nederlandse versie)
+// qanda.jsx: Vragen & Antwoorden voor Casa Cavour (Nederlandse versie)
 //
 // Een nieuwe vraag toevoegen:
 // 1. Kopieer een van de onderstaande blokken
 // 2. Verander id, domanda en risposta
-// 3. Sla op — de Q&A verschijnt automatisch in de sectie
+// 3. Sla op, de Q&A verschijnt automatisch in de sectie
 // ─────────────────────────────────────────────────────────────────────────────
 
 export const qanda = [

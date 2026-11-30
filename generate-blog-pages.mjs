@@ -170,8 +170,8 @@ function isBlogHomeLink(b) {
 // leven in plaats van in een aparte transformatie per omgeving.
 //
 // Het enige dat deze functie nog doet is een vangnet: als een artikel (nu of
-// in de toekomst) geen enkele link na "Lees ook" heeft — omdat er nog geen
-// zinvolle correlatie met de hand is geschreven — wordt een enkele knop
+// in de toekomst) geen enkele link na "Lees ook" heeft: omdat er nog geen
+// zinvolle correlatie met de hand is geschreven: wordt een enkele knop
 // "Alle artikelen" naar #blog ingevoegd. Elke #blog-link die per ongeluk
 // elders in de inhoud staat, wordt hoe dan ook verwijderd, om dubbels met dit
 // vangnet te voorkomen.
