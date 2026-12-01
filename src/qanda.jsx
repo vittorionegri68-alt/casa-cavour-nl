@@ -26,7 +26,7 @@ export const qanda = [
   {
     id: "weekend-enogastronomico",
     domanda: "Is Casa Cavour een goede keuze voor een wijn- en culinair weekend?",
-    risposta: "Het is de ideale keuze. Je bevindt je in het hart van de wijn- en eetcultuur van Romagna — op slechts enkele minuten van de wijnkelders van Predappio, de trattorias van Bertinoro en de lokale boerenmarkten. De uitgeruste keuken maakt de ervaring compleet.",
+    risposta: "Het is de ideale keuze. Je bevindt je in het hart van de wijn- en eetcultuur van Romagna, op slechts enkele minuten van de wijnkelders van Predappio, de trattorias van Bertinoro en de lokale boerenmarkten. De uitgeruste keuken maakt de ervaring compleet.",
   },
   {
     id: "cosa-fare-bertinoro",
@@ -56,7 +56,7 @@ export const qanda = [
   {
     id: "ricaricare-energie",
     domanda: "Is Casa Cavour een goede plek om bij te komen?",
-    risposta: "Dat is precies wat het is. Bertinoro beweegt op het trage ritme van de Romagnoolse heuvels — geen drukte, schone lucht, landschappen die de geest kalmeren. Casa Cavour biedt een privé, comfortabele ruimte om echt los te koppelen.",
+    risposta: "Dat is precies wat het is. Bertinoro beweegt op het trage ritme van de Romagnoolse heuvels: geen drukte, schone lucht, landschappen die de geest kalmeren. Casa Cavour biedt een privé, comfortabele ruimte om echt los te koppelen.",
   },
   {
     id: "smart-working",

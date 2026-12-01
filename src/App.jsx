@@ -29,7 +29,7 @@ function useReveal(threshold = 0.12) {
     const obs = new IntersectionObserver(
       ([e]) => { if (e.isIntersecting) { setVisible(true); obs.disconnect(); } },
       { threshold }
-    );
+   );
     if (ref.current) obs.observe(ref.current);
     return () => obs.disconnect();
   }, [threshold]);
@@ -40,11 +40,11 @@ function Reveal({ children, delay = 0, className = "" }) {
   const [ref, visible] = useReveal();
   return (
     <div ref={ref} className={className} style={{
-      opacity: visible ? 1 : 0,
-      transform: visible ? "translateY(0)" : "translateY(24px)",
+      opacity: visible ? 1: 0,
+      transform: visible ? "translateY(0)": "translateY(24px)",
       transition: `opacity 0.8s ease ${delay}ms, transform 0.8s ease ${delay}ms`,
     }}>{children}</div>
-  );
+ );
 }
 
 const C = {
@@ -64,10 +64,10 @@ function DiagDivider({ topColor, botColor, flip = false }) {
   return (
     <div style={{ background: botColor, lineHeight: 0 }}>
       <svg viewBox="0 0 1440 60" preserveAspectRatio="none" style={{ display: "block", width: "100%", height: 60 }}>
-        <polygon points={flip ? "0,0 1440,60 1440,0" : "0,60 1440,0 1440,60"} fill={topColor} />
+        <polygon points={flip ? "0,0 1440,60 1440,0": "0,60 1440,0 1440,60"} fill={topColor} />
       </svg>
     </div>
-  );
+ );
 }
 
 function Nav() {
@@ -83,9 +83,9 @@ function Nav() {
   return (
     <nav style={{
       position: "fixed", top: 0, left: 0, right: 0, zIndex: 200,
-      background: scrolled ? "rgba(250,248,244,0.96)" : "rgba(250,248,244,0.85)",
+      background: scrolled ? "rgba(250,248,244,0.96)": "rgba(250,248,244,0.85)",
       backdropFilter: "blur(12px)",
-      borderBottom: `1px solid ${scrolled ? "rgba(160,120,42,0.18)" : "rgba(160,120,42,0.08)"}`,
+      borderBottom: `1px solid ${scrolled ? "rgba(160,120,42,0.18)": "rgba(160,120,42,0.08)"}`,
       transition: "all 0.4s ease",
     }}>
       <div style={{ maxWidth: 1200, margin: "0 auto", padding: "0 1.5rem", display: "flex", alignItems: "center", justifyContent: "space-between", height: 68 }}>
@@ -101,7 +101,7 @@ function Nav() {
               onMouseEnter={e => e.target.style.color = C.gold} onMouseLeave={e => e.target.style.color = C.textMid}>
               {l}
             </a>
-          ))}
+         ))}
           <a href="https://airbnb.com/h/casacavour-bertinoro" target="_blank" rel="noopener noreferrer"
             style={{ background: C.gold, color: "#fff", padding: "0.5rem 1.3rem", fontSize: "0.75rem", fontWeight: 800, letterSpacing: "0.12em", textTransform: "uppercase", textDecoration: "none", fontFamily: "'DM Sans',sans-serif", transition: "background 0.2s" }}
             onMouseEnter={e => e.currentTarget.style.background = "#8a6520"}
@@ -131,7 +131,7 @@ function Nav() {
               style={{ display: "block", color: C.textMid, textDecoration: "none", padding: "0.65rem 0", fontSize: "0.9rem", letterSpacing: "0.1em", textTransform: "uppercase", fontFamily: "'DM Sans',sans-serif", borderBottom: `1px solid ${C.border}` }}>
               {l}
             </a>
-          ))}
+         ))}
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginTop: "1rem" }}>
             <a href="https://airbnb.com/h/casacavour-bertinoro" target="_blank" rel="noopener noreferrer"
               style={{ display: "inline-block", background: C.gold, color: "#fff", padding: "0.7rem 1.75rem", fontWeight: 800, fontSize: "0.82rem", letterSpacing: "0.12em", textTransform: "uppercase", textDecoration: "none" }}>
@@ -146,10 +146,10 @@ function Nav() {
             </div>
           </div>
         </div>
-      )}
+     )}
       <style>{`@media(max-width:768px){.desk-nav{display:none!important}.burger{display:flex!important}}`}</style>
     </nav>
-  );
+ );
 }
 
 function Hero() {
@@ -195,7 +195,7 @@ function Hero() {
                   <div style={{ fontFamily: "'Cormorant Garamond','Playfair Display',serif", fontSize: "1.3rem", color: C.gold, fontWeight: 700 }}>{v}</div>
                   <div style={{ fontSize: "0.66rem", color: C.textSoft, letterSpacing: "0.1em", textTransform: "uppercase", fontFamily: "'DM Sans',sans-serif", marginTop: 2 }}>{l}</div>
                 </div>
-              ))}
+             ))}
             </div>
           </div>
           <div style={{ flex: "0 1 420px", maxWidth: 420, width: "100%", opacity: loaded?1:0, transform: loaded?"translateY(0) rotate(-1deg)":"translateY(30px) rotate(-1deg)", transition: "all 1.1s cubic-bezier(0.16,1,0.3,1) 0.5s" }}>
@@ -207,7 +207,7 @@ function Hero() {
       </div>
       <DiagDivider topColor={C.bg} botColor={C.bg2} />
     </section>
-  );
+ );
 }
 
 function Apartment() {
@@ -228,17 +228,17 @@ function Apartment() {
             </div>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(6,1fr)", gap: "0.35rem", marginBottom: "0.35rem" }}>
               {rooms.slice(0,6).map((r,i) => (
-                <div key={i} onClick={() => setActive(i)} style={{ cursor: "pointer", overflow: "hidden", border: active===i ? `2px solid ${C.gold}` : "2px solid transparent", transition: "border 0.2s" }}>
+                <div key={i} onClick={() => setActive(i)} style={{ cursor: "pointer", overflow: "hidden", border: active===i ? `2px solid ${C.gold}`: "2px solid transparent", transition: "border 0.2s" }}>
                   <img src={r.src} loading="lazy" decoding="async" alt="" style={{ width: "100%", aspectRatio: "1", objectFit: "cover", display: "block", filter: active===i?"none":"brightness(0.7) saturate(0.8)", transition: "filter 0.2s" }} />
                 </div>
-              ))}
+             ))}
             </div>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(5,1fr)", gap: "0.35rem" }}>
               {rooms.slice(6).map((r,i) => (
-                <div key={i+6} onClick={() => setActive(i+6)} style={{ cursor: "pointer", overflow: "hidden", border: active===i+6 ? `2px solid ${C.gold}` : "2px solid transparent", transition: "border 0.2s" }}>
+                <div key={i+6} onClick={() => setActive(i+6)} style={{ cursor: "pointer", overflow: "hidden", border: active===i+6 ? `2px solid ${C.gold}`: "2px solid transparent", transition: "border 0.2s" }}>
                   <img src={r.src} loading="lazy" decoding="async" alt="" style={{ width: "100%", aspectRatio: "1", objectFit: "cover", display: "block", filter: active===i+6?"none":"brightness(0.7) saturate(0.8)", transition: "filter 0.2s" }} />
                 </div>
-              ))}
+             ))}
             </div>
           </Reveal>
           <Reveal delay={120}>
@@ -250,7 +250,7 @@ function Apartment() {
                 Jouw thuis<br /><span style={{ color: C.gold, fontStyle: "italic" }}>vanaf dag een.</span>
               </h2>
               <p style={{ fontSize: "0.94rem", color: C.textMid, lineHeight: 1.85, fontFamily: "'DM Sans',sans-serif", marginBottom: "1.2rem" }}>
-                <strong style={{ color: C.text }}>Casa Cavour</strong> is een vakantieappartement met volledig ingerichte keuken in het historische centrum van Bertinoro (FC) — een middeleeuws heuvelstadje in de Romagna, bijgenaamd het <em>"Balkon van de Romagna"</em>. Ideaal voor een romantisch weekend, wijntoerisme of een verfrissende break weg van de stad. Tot 4 personen.
+                <strong style={{ color: C.text }}>Casa Cavour</strong> is een vakantieappartement met volledig ingerichte keuken in het historische centrum van Bertinoro (FC), een middeleeuws heuvelstadje in de Romagna, bijgenaamd het <em>"Balkon van de Romagna"</em>. Ideaal voor een romantisch weekend, wijntoerisme of een verfrissende break weg van de stad. Tot 4 personen.
               </p>
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0.6px", background: C.border, marginBottom: "2rem" }}>
                 {[
@@ -268,7 +268,7 @@ function Apartment() {
                     <div style={{ fontFamily: "'DM Sans',sans-serif", fontSize: "0.8rem", color: C.text, fontWeight: 600, marginBottom: "0.2rem" }}>{t}</div>
                     <div style={{ fontFamily: "'DM Sans',sans-serif", fontSize: "0.72rem", color: C.textSoft }}>{s}</div>
                   </div>
-                ))}
+               ))}
               </div>
               <a href="https://airbnb.com/h/casacavour-bertinoro" target="_blank" rel="noopener noreferrer"
                 style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem", background: C.gold, color: "#fff", padding: "0.9rem 1.8rem", fontSize: "0.78rem", fontWeight: 800, letterSpacing: "0.12em", textTransform: "uppercase", textDecoration: "none", fontFamily: "'DM Sans',sans-serif", boxShadow: "0 4px 18px rgba(160,120,42,0.22)", transition: "all 0.25s" }}
@@ -283,7 +283,7 @@ function Apartment() {
       <style>{`@media(max-width:768px){.apt-grid{grid-template-columns:1fr!important;gap:2.5rem!important}}`}</style>
       <DiagDivider topColor={C.bg2} botColor={C.bg} flip />
     </section>
-  );
+ );
 }
 
 function Location() {
@@ -327,7 +327,7 @@ function Location() {
                     </div>
                     <div style={{ fontFamily: "'Cormorant Garamond','Playfair Display',serif", fontSize: "0.95rem", color: C.gold, fontWeight: 600, whiteSpace: "nowrap" }}>{time}</div>
                   </div>
-                ))}
+               ))}
               </div>
             </div>
           </Reveal>
@@ -336,7 +336,7 @@ function Location() {
               <h3 style={{ fontFamily: "'DM Sans',sans-serif", fontSize: "0.72rem", letterSpacing: "0.2em", textTransform: "uppercase", color: C.textSoft, marginBottom: "1.1rem" }}>WAT TE DOEN IN DE BUURT</h3>
               <div style={{ display: "flex", flexDirection: "column", gap: "0.6px", background: C.border }}>
                 {[
-                  { icon:"🍷", title:"Wijntoerisme in de Romagna", desc:"Albana DOCG en Sangiovese di Romagna — wijngaarden op 10 minuten. Historische wijnkelders, proeverijen en de Strada dei Vini. Perfect voor een gastronomisch weekend." },
+                  { icon:"🍷", title:"Wijntoerisme in de Romagna", desc:"Albana DOCG en Sangiovese di Romagna: wijngaarden op 10 minuten. Historische wijnkelders, proeverijen en de Strada dei Vini. Perfect voor een gastronomisch weekend." },
                   { icon:"🚴", title:"Fietsen & Wandelpaden", desc:"Heuvelachtige fietsroutes door middeleeuwse dorpjes, olijfgaarden en Adriatische panoramas." },
                   { icon:"🌅", title:"Zonsondergang op het Balkon", desc:"Het panoramaterras van Bertinoro biedt een van de mooiste zonsondergangen van de Romagna, met uitzicht op de Adriatische Zee." },
                   { icon:"🍝", title:"Romagnolische Keuken", desc:"Piadina, tagliatelle al ragu, squacquerone. Trattorias op 5 min waar de locals eten." },
@@ -352,7 +352,7 @@ function Location() {
                       <div style={{ fontFamily: "'DM Sans',sans-serif", fontSize: "0.82rem", color: C.textMid, lineHeight: 1.65 }}>{desc}</div>
                     </div>
                   </div>
-                ))}
+               ))}
               </div>
             </Reveal>
           </div>
@@ -361,7 +361,7 @@ function Location() {
       <style>{`@media(max-width:768px){.loc-grid{grid-template-columns:1fr!important;gap:2rem!important}}`}</style>
       <DiagDivider topColor={C.bg} botColor={C.bg2} flip />
     </section>
-  );
+ );
 }
 
 function HowItWorks() {
@@ -393,12 +393,12 @@ function HowItWorks() {
                 <p style={{ fontSize: "0.85rem", color: C.textMid, lineHeight: 1.75, fontFamily: "'DM Sans',sans-serif", margin: 0 }}>{b}</p>
               </div>
             </Reveal>
-          ))}
+         ))}
         </div>
       </div>
       <DiagDivider topColor={C.bg2} botColor={C.bg} flip />
     </section>
-  );
+ );
 }
 
 function Testimonials() {
@@ -417,7 +417,7 @@ function Testimonials() {
           {[
             { q:"We kwamen voor een weekend en bleven een week. Het appartement is prachtig en Bertinoro is een ongelooflijke ontdekking. We hebben het aan iedereen verteld.", n:"Sophie & Marc", o:"Parijs, Frankrijk", s:5 },
             { q:"Als digitale nomade zocht ik betrouwbare WiFi, werkruimte en schoonheid om me heen. Casa Cavour voldeed aan alles. De meest productieve maand van mijn leven.", n:"James R.", o:"Londen, VK", s:5 },
-            { q:"Het is niet zomaar een verblijf — het is een ervaring. De tips van de host brachten ons naar een familiewijnkelder die niet eens op Google Maps stond.", n:"Claudia M.", o:"Munchen, Duitsland", s:5 },
+            { q:"Het is niet zomaar een verblijf: het is een ervaring. De tips van de host brachten ons naar een familiewijnkelder die niet eens op Google Maps stond.", n:"Claudia M.", o:"Munchen, Duitsland", s:5 },
             { q:"Perfect romantisch weekend. Bertinoro bij avond is magisch, en ons eigen appartement met keuken maakte alles nog specialer.", n:"Luca & Sara", o:"Milaan, Italie", s:5 },
           ].map(({q,n,o,s}) => (
             <Reveal key={n} delay={80}>
@@ -432,20 +432,20 @@ function Testimonials() {
                 </div>
               </div>
             </Reveal>
-          ))}
+         ))}
         </div>
         <Reveal delay={160}>
           <div style={{ marginTop: "2.25rem", display: "flex", alignItems: "center", gap: "1.25rem", flexWrap: "wrap" }}>
             <div style={{ color: C.textSoft, fontSize: "0.73rem", fontFamily: "'DM Sans',sans-serif", letterSpacing: "0.12em", textTransform: "uppercase" }}>Op Airbnb</div>
             {["⭐ 5.0 / 5","100% Zou aanbevelen","Superhost"].map(b => (
               <div key={b} style={{ border: `1px solid ${C.border}`, padding: "0.3rem 0.85rem", fontSize: "0.72rem", color: C.gold, fontFamily: "'DM Sans',sans-serif", letterSpacing: "0.08em", background: C.cardBg }}>{b}</div>
-            ))}
+           ))}
           </div>
         </Reveal>
       </div>
       <DiagDivider topColor={C.bg} botColor={C.bg2} flip />
     </section>
-  );
+ );
 }
 
 function About() {
@@ -487,7 +487,7 @@ function About() {
                   <span style={{ color: C.gold, fontSize: "0.6rem", marginTop: "0.3rem", flexShrink: 0 }}>◆</span>
                   <span style={{ fontSize: "0.87rem", color: C.textMid, fontFamily: "'DM Sans',sans-serif", lineHeight: 1.6 }}>{item}</span>
                 </div>
-              ))}
+             ))}
             </div>
           </div>
         </Reveal>
@@ -495,17 +495,17 @@ function About() {
       <style>{`@media(max-width:768px){.about-grid{grid-template-columns:1fr!important;gap:2.5rem!important}}`}</style>
       <DiagDivider topColor={C.bg2} botColor={C.bg} flip />
     </section>
-  );
+ );
 }
 
 function slugify(id) {
   return String(id)
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase()
-    .trim()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "");
+.normalize("NFD")
+.replace(/[\u0300-\u036f]/g, "")
+.toLowerCase()
+.trim()
+.replace(/[^a-z0-9]+/g, "-")
+.replace(/^-+|-+$/g, "");
 }
 
 // Interpreteert de [[label|target-id]] syntax in de tekst van een blog
@@ -531,7 +531,7 @@ function renderTestoConLink(testo) {
         style={{ color: C.gold, textDecoration: "underline", textDecorationColor: "rgba(160,120,42,0.4)", textUnderlineOffset: "2px" }}>
         {label}
       </a>
-    );
+   );
     lastIndex = INTERNAL_LINK_RE.lastIndex;
   }
   if (lastIndex < testo.length) parts.push(testo.slice(lastIndex));
@@ -616,9 +616,9 @@ function Blog() {
                   </div>
                 </div>
               </Reveal>
-            ))}
+           ))}
           </div>
-        )}
+       )}
         {open !== null && (() => {
           const post = visibili.find(p => p.id === open);
           if (!post) return null;
@@ -636,7 +636,7 @@ function Blog() {
                     style={{ background: "none", border: `1px solid ${C.border}`, padding: "0.45rem 1rem", fontSize: "0.72rem", color: C.textMid, fontFamily: "'DM Sans',sans-serif", letterSpacing: "0.1em", textTransform: "uppercase", cursor: "pointer", transition: "all 0.2s" }}
                     onMouseEnter={e => { e.currentTarget.style.borderColor = C.gold; e.currentTarget.style.color = C.gold; }}
                     onMouseLeave={e => { e.currentTarget.style.borderColor = C.border; e.currentTarget.style.color = C.textMid; }}>
-                    {shared === post.id ? "Link gekopieerd ✓" : "Delen ↗"}
+                    {shared === post.id ? "Link gekopieerd ✓": "Delen ↗"}
                   </button>
                 </div>
                 <div style={{ display: "flex", gap: "1rem", alignItems: "center", marginBottom: "1.25rem" }}>
@@ -651,12 +651,12 @@ function Blog() {
                   if (blocco.tipo === "link") {
                     const isInstagram = blocco.testo.includes("instagram");
                     const isFacebook = blocco.testo.includes("facebook");
-                    const label = blocco.etichetta ? blocco.etichetta : isInstagram ? "Instagram" : isFacebook ? "Facebook" : "Link";
+                    const label = blocco.etichetta ? blocco.etichetta: isInstagram ? "Instagram": isFacebook ? "Facebook": "Link";
                     const icona = isInstagram
                       ? <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.8"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4.2" /><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none" /></svg>
-                      : isFacebook
+: isFacebook
                       ? <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M15 3h-2.5C10 3 8.5 4.6 8.5 7.2V10H6v3.2h2.5V21h3.3v-7.8h2.6l.5-3.2h-3.1V7.5c0-.9.3-1.5 1.6-1.5H15V3z" /></svg>
-                      : null;
+: null;
                     return (
                       <a key={i} href={blocco.testo} target="_blank" rel="noopener noreferrer"
                         style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem", background: "transparent", color: C.gold, padding: "0.6rem 1.2rem", fontSize: "0.75rem", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", textDecoration: "none", fontFamily: "'DM Sans',sans-serif", border: `1.5px solid ${C.gold}`, marginRight: "0.75rem", marginBottom: "0.5rem", transition: "all 0.2s" }}
@@ -664,7 +664,7 @@ function Blog() {
                         onMouseLeave={e => { e.currentTarget.style.background = "transparent"; e.currentTarget.style.color = C.gold; }}>
                         {icona}{label} ↗
                       </a>
-                    );
+                   );
                   }
                   if (blocco.tipo === "download") {
                     return (
@@ -672,13 +672,13 @@ function Blog() {
                         {blocco.src1 && (
                           <a href={blocco.src1} download style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem", background: C.gold, color: "#fff", padding: "0.75rem 1.5rem", fontSize: "0.75rem", fontWeight: 800, letterSpacing: "0.12em", textTransform: "uppercase", textDecoration: "none", fontFamily: "'DM Sans',sans-serif", transition: "background 0.2s" }}
                             onMouseEnter={e => e.currentTarget.style.background = "#8a6520"} onMouseLeave={e => e.currentTarget.style.background = C.gold}>↓ {blocco.label1}</a>
-                        )}
+                       )}
                         {blocco.src2 && (
                           <a href={blocco.src2} download style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem", background: "transparent", color: C.gold, padding: "0.75rem 1.5rem", fontSize: "0.75rem", fontWeight: 800, letterSpacing: "0.12em", textTransform: "uppercase", textDecoration: "none", fontFamily: "'DM Sans',sans-serif", border: `1.5px solid ${C.gold}`, transition: "all 0.2s" }}
                             onMouseEnter={e => { e.currentTarget.style.background = C.gold; e.currentTarget.style.color = "#fff"; }} onMouseLeave={e => { e.currentTarget.style.background = "transparent"; e.currentTarget.style.color = C.gold; }}>↓ {blocco.label2}</a>
-                        )}
+                       )}
                       </div>
-                    );
+                   );
                   }
                   return null;
                 })}
@@ -703,18 +703,18 @@ function Blog() {
                 </div>
               </div>
             </Reveal>
-          );
+         );
         })()}
       </div>
       <style>{`@media(max-width:600px){.blog-grid{grid-template-columns:1fr!important;}}`}</style>
       <DiagDivider topColor={C.bg2} botColor={C.bg} flip />
     </section>
-  );
+ );
 }
 
 function QA() {
   const [aperto, setAperto] = useState(null);
-  const toggle = (id) => { setAperto(prev => prev === id ? null : id); };
+  const toggle = (id) => { setAperto(prev => prev === id ? null: id); };
   return (
     <section id="qa" style={{ background: C.bg, padding: "7rem 2rem" }}>
       <div style={{ maxWidth: 1200, margin: "0 auto" }}>
@@ -734,17 +734,17 @@ function QA() {
             const isOpen = aperto === item.id;
             return (
               <Reveal key={item.id} delay={index * 40}>
-                <div style={{ background: C.cardBg, border: `1px solid ${isOpen ? C.gold : C.border}`, transition: "border-color 0.3s ease", overflow: "hidden" }}>
+                <div style={{ background: C.cardBg, border: `1px solid ${isOpen ? C.gold: C.border}`, transition: "border-color 0.3s ease", overflow: "hidden" }}>
                   <button onClick={() => toggle(item.id)}
                     style={{ width: "100%", display: "flex", justifyContent: "space-between", alignItems: "flex-start", padding: "1.25rem", background: "none", border: "none", cursor: "pointer", textAlign: "left", gap: "0.75rem" }}>
-                    <span style={{ fontFamily: "'Cormorant Garamond','Playfair Display',serif", fontSize: "0.95rem", color: isOpen ? C.gold : C.text, fontWeight: 700, lineHeight: 1.3, transition: "color 0.3s ease" }}>
+                    <span style={{ fontFamily: "'Cormorant Garamond','Playfair Display',serif", fontSize: "0.95rem", color: isOpen ? C.gold: C.text, fontWeight: 700, lineHeight: 1.3, transition: "color 0.3s ease" }}>
                       {item.domanda}
                     </span>
-                    <span style={{ flexShrink: 0, width: 24, height: 24, border: `1.5px solid ${isOpen ? C.gold : C.border}`, display: "flex", alignItems: "center", justifyContent: "center", color: isOpen ? C.gold : C.textSoft, fontSize: "1rem", fontWeight: 300, transition: "all 0.3s ease", transform: isOpen ? "rotate(45deg)" : "rotate(0deg)" }}>
+                    <span style={{ flexShrink: 0, width: 24, height: 24, border: `1.5px solid ${isOpen ? C.gold: C.border}`, display: "flex", alignItems: "center", justifyContent: "center", color: isOpen ? C.gold: C.textSoft, fontSize: "1rem", fontWeight: 300, transition: "all 0.3s ease", transform: isOpen ? "rotate(45deg)": "rotate(0deg)" }}>
                       +
                     </span>
                   </button>
-                  <div style={{ maxHeight: isOpen ? "400px" : "0px", overflow: "hidden", transition: "max-height 0.4s ease" }}>
+                  <div style={{ maxHeight: isOpen ? "400px": "0px", overflow: "hidden", transition: "max-height 0.4s ease" }}>
                     <div style={{ padding: "1rem 1.25rem 1.25rem", borderTop: `1px solid ${C.border}` }}>
                       <p style={{ fontSize: "0.85rem", color: C.textMid, lineHeight: 1.8, fontFamily: "'DM Sans',sans-serif", margin: 0 }}>
                         {item.risposta}
@@ -753,7 +753,7 @@ function QA() {
                   </div>
                 </div>
               </Reveal>
-            );
+           );
           })}
         </div>
         <Reveal delay={200}>
@@ -775,7 +775,7 @@ function QA() {
         @media(max-width:600px){.qa-grid{grid-template-columns:1fr!important;}}
       `}</style>
     </section>
-  );
+ );
 }
 
 function FinalCTA() {
@@ -790,7 +790,7 @@ function FinalCTA() {
             Jouw hoofdstuk in de Romagna<br /><span style={{ color: C.gold, fontStyle: "italic" }}>begint hier.</span>
           </h2>
           <p style={{ fontSize: "1rem", color: C.textMid, lineHeight: 1.85, fontFamily: "'DM Sans',sans-serif", marginBottom: "2.5rem" }}>
-            Beschikbare data zijn snel volgeboekt — vooral tijdens de oogst, lenteweekendes en de zomer. Controleer nu de beschikbaarheid op Airbnb.
+            Beschikbare data zijn snel volgeboekt, vooral tijdens de oogst, lenteweekendes en de zomer. Controleer nu de beschikbaarheid op Airbnb.
           </p>
           <a href="https://airbnb.com/h/casacavour-bertinoro" target="_blank" rel="noopener noreferrer"
             style={{ display: "inline-flex", alignItems: "center", gap: "0.7rem", background: C.gold, color: "#fff", padding: "1.15rem 2.75rem", fontSize: "0.85rem", fontWeight: 800, letterSpacing: "0.14em", textTransform: "uppercase", textDecoration: "none", fontFamily: "'DM Sans',sans-serif", boxShadow: "0 8px 32px rgba(160,120,42,0.28)", transition: "all 0.3s" }}
@@ -804,7 +804,7 @@ function FinalCTA() {
         </Reveal>
       </div>
     </section>
-  );
+ );
 }
 
 function Contact() {
@@ -872,30 +872,30 @@ function Contact() {
             <div style={{ padding: "1.5rem", background: "#fff", border: `1.5px solid ${C.gold}`, fontFamily: "'DM Sans',sans-serif", fontSize: "0.92rem", color: C.text }}>
               Bericht verzonden. We nemen zo snel mogelijk contact met je op.
             </div>
-          ) : (
+         ): (
             <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
               <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true"
                 style={{ position: "absolute", left: "-9999px", width: 1, height: 1, opacity: 0 }} />
               <input type="text" name="name" placeholder="Naam" required style={inputStyle} />
               <input type="email" name="email" placeholder="E-mail" required style={inputStyle} />
-              <textarea name="message" placeholder="Bericht" rows={4} required style={{ ...inputStyle, resize: "vertical" }} />
+              <textarea name="message" placeholder="Bericht" rows={4} required style={{...inputStyle, resize: "vertical" }} />
               <button type="submit" disabled={sending}
-                style={{ alignSelf: "flex-start", background: C.gold, color: "#fff", padding: "0.95rem 2.2rem", fontSize: "0.8rem", fontWeight: 800, letterSpacing: "0.13em", textTransform: "uppercase", border: "none", cursor: sending ? "default" : "pointer", opacity: sending ? 0.7 : 1, fontFamily: "'DM Sans',sans-serif", transition: "all 0.25s" }}
+                style={{ alignSelf: "flex-start", background: C.gold, color: "#fff", padding: "0.95rem 2.2rem", fontSize: "0.8rem", fontWeight: 800, letterSpacing: "0.13em", textTransform: "uppercase", border: "none", cursor: sending ? "default": "pointer", opacity: sending ? 0.7: 1, fontFamily: "'DM Sans',sans-serif", transition: "all 0.25s" }}
                 onMouseEnter={e => { if (!sending) e.currentTarget.style.background = "#8a6520"; }}
                 onMouseLeave={e => { e.currentTarget.style.background = C.gold; }}>
-                {sending ? "Bezig met verzenden…" : "Verstuur bericht"}
+                {sending ? "Bezig met verzenden…": "Verstuur bericht"}
               </button>
               {error && (
                 <div style={{ fontFamily: "'DM Sans',sans-serif", fontSize: "0.82rem", color: "#b4453a" }}>
                   Het versturen is niet gelukt. Probeer het opnieuw, of stuur ons een bericht via Instagram.
                 </div>
-              )}
+             )}
             </form>
-          )}
+         )}
         </Reveal>
       </div>
     </section>
-  );
+ );
 }
 
 function Footer() {
@@ -922,7 +922,7 @@ function Footer() {
                 onMouseEnter={e => e.target.style.color=C.gold} onMouseLeave={e => e.target.style.color=C.textMid}>
                 {label}
               </a>
-            ))}
+           ))}
           </div>
           <div>
             <div style={{ fontSize: "0.67rem", letterSpacing: "0.18em", textTransform: "uppercase", color: C.textSoft, fontFamily: "'DM Sans',sans-serif", marginBottom: "0.85rem" }}>Boek</div>
@@ -970,7 +970,7 @@ function Footer() {
       </div>
       <style>{`@media(max-width:768px){.footer-grid{grid-template-columns:1fr!important;gap:2rem!important}}`}</style>
     </footer>
-  );
+ );
 }
 export default function App() {
   return (
@@ -979,10 +979,10 @@ export default function App() {
         *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
         html{scroll-behavior:smooth;}
         body{background:#faf8f4;color:#1a1612;-webkit-font-smoothing:antialiased;}
-        ::selection{background:rgba(160,120,42,0.18);color:#1a1612;}
-        ::-webkit-scrollbar{width:5px;}
-        ::-webkit-scrollbar-track{background:#faf8f4;}
-        ::-webkit-scrollbar-thumb{background:rgba(160,120,42,0.3);border-radius:3px;}
+::selection{background:rgba(160,120,42,0.18);color:#1a1612;}
+::-webkit-scrollbar{width:5px;}
+::-webkit-scrollbar-track{background:#faf8f4;}
+::-webkit-scrollbar-thumb{background:rgba(160,120,42,0.3);border-radius:3px;}
       `}</style>
       <Nav />
       <Hero />
@@ -997,5 +997,5 @@ export default function App() {
       <FinalCTA />
       <Footer />
     </>
-  );
+ );
 }
